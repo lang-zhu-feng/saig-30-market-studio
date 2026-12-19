@@ -1,0 +1,16 @@
+{
+  "name": "jiangfeng-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "江风市集 · 三句话开店",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node 09-独立复验.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

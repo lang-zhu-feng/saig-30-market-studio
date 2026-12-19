@@ -1,0 +1,7 @@
+第30题 · 江风市集 · 57.2 秒单题操作素材
+Edge 实录，登录后开始，独立顾客窗口不需账号，跳过登录、二维码及链接画面。录制前注册、退出再登录，录完退出。使用非敏感虚构资料、本机独立临时库，不调用模型或下单。
+00–17 秒　拾光手作键入三句话、提取商品卡、补充说明并核对发布。web08/app.js 的 edit / review / share 调用 server.cjs 的 POST /api，op 为 parse、publish、code，business.cjs 的 parse 和 publish 保存 V1。
+17–31 秒　顾客按两只杯垫和一个袋子试算 72 元，再追问两只 36 元。web08/app.js 的 guest、basket、ask 对应 quote、ask，quote.cjs 使用商品卡整数分，business.cjs 的 answer 本地回答。
+31–46 秒　原店把杯垫从 18 元改成 21 元。refreshShop 查询 status 和 read，顾客确认后原清单重算 78 元。
+46–57 秒　刷新回读新价，摊主打开近期发布记录，核对 V1、V2。home 和 edit 对应 list、history。
+storage.cjs 初始化 SQLite，核心表 editions 持久保存价目与店铺版本，identity08.cjs 使用 merchants 和 merchant_sessions，库存协作另用 stock_questions 和 stock_helpers。实查该店两版为 1800、2100 分，原码网址相同。顾客数量仅暂存同一标签页，刷新后重新按库中价目计算。

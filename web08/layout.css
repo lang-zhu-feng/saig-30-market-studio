@@ -1,0 +1,47 @@
+header nav,.authNav{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.authNav{border-right:1px solid var(--line);padding-right:.65rem}
+.account{border:0;border-radius:1.2rem;color:var(--ink);width:min(430px,94vw);padding:1.6rem}
+.account::backdrop{background:#102b28a6}
+.account p{color:#51625e;font-size:.95rem}
+#authError:not(:empty){color:#963b17;background:#fff1de;padding:.65rem;margin:.7rem 0;border-radius:.6rem}
+.fieldIssue{display:block;color:#9f3416;margin:.25rem 0;font-weight:500;font-size:.85rem}
+[aria-invalid="true"]{outline:2px solid #bd4b23;outline-offset:1px;scroll-margin:90px}
+.pointPanel{background:#f2f7f4;padding:.75rem .85rem;border-radius:10px;margin:.35rem 0 1rem}
+#pointLabel{font-size:.94rem}
+#pointMap{margin-top:.3rem}
+.mapStage{position:relative;overflow:hidden;background:#ede9e0;margin:.6rem 0 .25rem;border-radius:.85rem;border:1px solid #ccd6cb}
+#marketCanvas{width:100%;height:clamp(230px,31vh,320px);display:block;touch-action:none;cursor:crosshair}
+.mapControls{position:absolute;display:grid;gap:4px;top:10px;right:8px}
+.mapControls button{border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.3rem;min-height:40px;min-width:40px;padding:0;box-shadow:0 1px 6px #1233}
+.credit{font-size:.71rem;color:#46524d}
+#mapResult{font-weight:600;color:var(--brand);font-size:.95rem;margin:.55rem 0}
+#mapHint:not(:empty){font-size:.9rem;color:#874220;background:#fff3ce;padding:.5rem;margin-bottom:.3rem;border-radius:6px}
+#route{display:inline-block;font-weight:600;padding:.5rem 0}
+#place{padding:1rem}
+#place .row,#pointMap .row{gap:.55rem}
+.mapActions{margin-top:.7rem}
+.mapActions button,.pointPanel button:not(.mapControls button){font-size:.9rem;padding:.4rem .7rem;min-height:42px}
+.pointCheck{padding:.45rem 0}
+#inbox{scroll-margin:10px}
+#examples{display:grid;gap:.75rem}
+@media(max-width:620px){
+ header{gap:.45rem}header nav{justify-content:space-between;width:100%;gap:.18rem}
+ .guest header nav{width:auto}
+ .authNav{padding:0 .36rem 0 0;gap:.3rem}
+ .authNav b{max-width:7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ header nav button{font-size:.86rem;padding:.4rem .5rem}
+ #place,.pointPanel{padding:.7rem}
+ #place .row,#pointMap .row{gap:.25rem}
+ .mapActions button,.pointPanel button:not(.mapControls button){font-size:.84rem;padding:.35rem .45rem}
+ .account{padding:1.2rem}
+ .editor #history{display:block}
+}
+@media print{#inbox,.account{display:none!important}}
+
+.authNav b::before{display:none}
+.authNav b{font-size:1rem}
+#toMap{margin-top:.85rem;padding:.4rem .8rem;min-height:40px;font-size:.9rem}
+#place{scroll-margin:1rem}
+#helperPanel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+#helperPanel summary{cursor:pointer;color:var(--brand);font-weight:600}
+#helperPanel label{margin-top:.6rem}

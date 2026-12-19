@@ -1,0 +1,79 @@
+/* 只让屏幕界面随系统切换。桌牌与底图始终使用原色。 */
+:root{color-scheme:light;accent-color:var(--brand)}
+button,a.btn,summary,input,select,textarea,canvas,a{scroll-margin-block:5.5rem}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #a8460b;outline-offset:3px}
+.cover :focus-visible{outline-color:white}
+#marketCanvas:focus-visible{outline:4px solid #0c6157;outline-offset:-5px}
+input:not([type=checkbox]),select,textarea,.line .row input{border-color:#788b87}
+input::placeholder,textarea::placeholder{opacity:1;color:#5a6865}
+[aria-invalid=true]:focus-visible{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--brand)}
+#history{display:block}
+.record button{margin-top:.45rem;font-size:.9rem}
+.record time{display:inline-block}
+.placard{color-scheme:light;color:#1a332f;--brand:#11594e}
+.placard small{color:#485b61}
+.mapStage{color-scheme:light}
+.mapControls button{min-height:44px;min-width:44px;border-color:#78958c}
+.mapControls button:focus-visible{outline-color:#ad4308}
+.stepper output{flex:1;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stockControl summary,#helperPanel summary{min-height:44px;align-content:center}
+@media screen and (max-width:640px){
+ .editor input:not([type=checkbox]),.editor select,.quick button,.mapActions button,.pointPanel button:not(.mapControls button),#toMap,.qrPanel #url,.stockRow button{min-height:44px}
+ .guest .stepper button{min-width:44px;flex-shrink:0}
+ .guest .stepper{gap:1px}
+ .guest .stepper output{font-size:.86rem}
+ .editor .productFields{grid-template-columns:1fr 1.25fr}
+ .editor .productFields label:first-child{grid-column:1/-1}
+ .editor .productFields .amount{width:100%}
+ .editor .tools button{width:100%}
+ .editor .line{padding-top:.9rem}
+ .editor #engine{flex-basis:100%}
+ .account{max-height:92dvh;overflow:auto}
+ #msg:not(:empty){position:static}
+ .visit,#route{min-height:44px}
+ .stockRow select{flex-basis:100%}
+}
+@media screen and (max-width:350px){
+ .guest .cards section{padding:.65rem .43rem}
+ .guest .stepper output{font-size:.78rem}
+ .guest .stepper button{min-width:41px}
+ .guest .cards h2{font-size:1rem}
+ .guest .cards .price{font-size:1.04rem}
+ .steps span{font-size:.77rem}
+}
+@media screen and (prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#e4f1ec;--brand:#8de2c5;--bg:#101c1b;--line:#38534e;--panel:#1a2b28;--sub:#b4cac3;--tint:#203a34;--warn:#ffc29d}
+ header b:before{background:#348973}
+ section,.box,.account,#helperPanel{background:var(--panel)}
+ small,.sub,footer,.shopRow p,.credit,.account p,#href{color:var(--sub)}
+ .account::backdrop{background:#050e0cbb}
+ .empty,.tip,.note,.consent,.reply,.pointPanel,.listening,#stockStatus:not(:empty){background:var(--tint);color:var(--ink)}
+ .cover .tag,.tag,.hot{color:#19382f}
+ .steps span{border-color:#536d66;color:#b2c9c1}
+ .steps .active,.steps .done{color:var(--brand);border-color:var(--brand)}
+ .steps .active{border-color:#ffac75}
+ input:not([type=checkbox]),select,textarea,.line .row input{border-color:#6d8d83;background:#0f201e;color:var(--ink)}
+ input::placeholder,textarea::placeholder{color:#a9bdb6}
+ .editor .amount{background:#142e28;border-color:#76b39e;color:var(--brand)}
+ button,a.btn{color:#0e2723}
+ .plain{color:var(--brand)}
+ .soft,.mapControls button{background:#203e36;color:var(--brand);border-color:#69968a}
+ .inverse{color:white}
+ button:hover:not(:disabled),.btn:hover{filter:brightness(1.1)}
+ :focus-visible{outline-color:var(--gold)}
+ .mapControls button:focus-visible{outline:3px solid #973908}
+ [aria-invalid=true],.consent.warn{outline-color:#ff996f}
+ .fieldIssue,.invalid,#close,#conflict{color:#ffad8a}
+ #basket,#inbox section{background:#342d20;border-color:#ca9b56}
+ #basketState{color:#ffda98}
+ #changes,.update,#resume:not(:empty){background:#183c33;color:#a4f2ce;border-color:#72ccac}
+ #changes.invalid,#authError:not(:empty),#msg:not(:empty),#mapHint:not(:empty),#answer:not(:empty){color:var(--warn);background:#432b20;border-color:#db865c}
+ .mine{color:#ebfff7;background:#166450}
+ .calc{color:#a3ebcc}
+ .voiceTrack{background:#759a91}.voiceTrack i{background:#98ffda}
+}
+@media print{
+ :root{color-scheme:light;background:#fff}
+ .placard{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
